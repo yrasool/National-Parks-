@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2500" viewBox="0 0 1800 2500" role="img" aria-labelledby="title desc">
+  <title id="title">National Parks Crowd Predictor file architecture diagram</title>
+  <desc id="desc">Black and white architecture map showing the Next app, API, predictor, D1 database, Cloudflare Worker, scripts, migrations, documentation, and configuration files.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#111"/>
+    </marker>
+    <style>
+      .bg { fill: #fbfbf8; }
+      .title { font: 700 54px Arial, Helvetica, sans-serif; fill: #111; letter-spacing: 0; }
+      .subtitle { font: 400 21px Arial, Helvetica, sans-serif; fill: #333; letter-spacing: 0; }
+      .section { font: 700 18px Arial, Helvetica, sans-serif; fill: #111; letter-spacing: 3px; }
+      .box { fill: #fff; stroke: #111; stroke-width: 2.2; rx: 0; }
+      .soft { fill: #f5f5f1; stroke: #111; stroke-width: 1.6; rx: 0; }
+      .file { font: 700 16px Consolas, "Courier New", monospace; fill: #111; }
+      .smallfile { font: 700 14px Consolas, "Courier New", monospace; fill: #111; }
+      .text { font: 400 15px Arial, Helvetica, sans-serif; fill: #222; }
+      .tiny { font: 400 13px Arial, Helvetica, sans-serif; fill: #333; }
+      .label { font: 700 12px Arial, Helvetica, sans-serif; fill: #111; letter-spacing: 1.5px; }
+      .arrow { fill: none; stroke: #111; stroke-width: 2.1; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #111; stroke-width: 1.8; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .dot { fill: none; stroke: #111; stroke-width: 1.6; stroke-dasharray: 2 7; marker-end: url(#arrow); }
+      .thin { stroke: #111; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="2500"/>
+  <rect x="44" y="44" width="1712" height="2412" fill="none" stroke="#111" stroke-width="3"/>
+  <line x1="88" y1="164" x2="1712" y2="164" class="thin"/>
+
+  <text x="88" y="108" class="title">National Parks Crowd Predictor</text>
+  <text x="90" y="143" class="subtitle">Complete file map: runtime paths, data refresh paths, generated data, migrations, docs, and deployment configuration.</text>
+
+  <text x="88" y="210" class="section">RUNTIME: WHAT THE VISITOR USES</text>
+  <text x="656" y="210" class="section">SERVER: WHERE THE PREDICTION IS BUILT</text>
+  <text x="1212" y="210" class="section">DATA: WHAT THE MODEL KNOWS</text>
+
+  <!-- App entry -->
+  <rect x="88" y="240" width="440" height="260" class="box"/>
+  <text x="112" y="278" class="label">NEXT APP ENTRY</text>
+  <text x="112" y="316" class="file">src/app/page.tsx</text>
+  <text x="112" y="342" class="text">Home route. Mounts the planner.</text>
+  <text x="112" y="382" class="file">src/app/layout.tsx</text>
+  <text x="112" y="408" class="text">HTML shell and metadata.</text>
+  <text x="112" y="448" class="file">src/app/globals.css</text>
+  <text x="112" y="474" class="text">Global typography, responsive layout, visual system.</text>
+
+  <!-- UI component -->
+  <rect x="88" y="590" width="440" height="310" class="box"/>
+  <text x="112" y="628" class="label">MAIN EXPERIENCE</text>
+  <text x="112" y="666" class="file">src/components/</text>
+  <text x="112" y="692" class="file">NationalParksTripPlanner.tsx</text>
+  <text x="112" y="733" class="text">Shows the park watchlist, forecast, traffic, parking,</text>
+  <text x="112" y="756" class="text">camping, confidence, and the Three.js visual field.</text>
+  <text x="112" y="802" class="text">Fetches one normalized route:</text>
+  <text x="112" y="830" class="file">/api/prototype/national-parks</text>
+  <text x="112" y="867" class="tiny">User-facing output stays simple. The messy source data stays server-side.</text>
+
+  <!-- API route -->
+  <rect x="656" y="310" width="430" height="315" class="box"/>
+  <text x="680" y="348" class="label">API ROUTE</text>
+  <text x="680" y="386" class="file">src/app/api/prototype/</text>
+  <text x="680" y="412" class="file">national-parks/route.ts</text>
+  <text x="680" y="453" class="text">D1-first reader. Pulls current observations, merges</text>
+  <text x="680" y="476" class="text">fallbacks, calls the predictor, returns UI-ready JSON.</text>
+  <line x1="680" y1="510" x2="1062" y2="510" class="thin"/>
+  <text x="680" y="546" class="text">Keeps live API failure from breaking the page.</text>
+  <text x="680" y="574" class="text">Uses verified snapshots when D1 is empty.</text>
+
+  <!-- Predictor -->
+  <rect x="1212" y="310" width="440" height="280" class="box"/>
+  <text x="1236" y="348" class="label">PREDICTOR CORE</text>
+  <text x="1236" y="386" class="file">src/lib/nationalParksTrip.ts</text>
+  <text x="1236" y="429" class="text">Combines historic visitation, weekend/season, weather,</text>
+  <text x="1236" y="452" class="text">NPS alerts, traffic phrases, parking, camping scarcity,</text>
+  <text x="1236" y="475" class="text">and webcam readiness.</text>
+  <text x="1236" y="526" class="text">Produces crowd score, confidence, explanation, and:</text>
+  <text x="1236" y="557" class="file">"Try Arch Rock before 7:00 AM."</text>
+
+  <!-- Data helpers -->
+  <rect x="1212" y="690" width="440" height="415" class="box"/>
+  <text x="1236" y="728" class="label">STATIC AND HELPER DATA</text>
+  <text x="1236" y="766" class="smallfile">src/lib/seededNationalParks.ts</text>
+  <text x="1236" y="789" class="tiny">Seeded park metadata and baselines.</text>
+  <text x="1236" y="825" class="smallfile">src/data/nationalParksVerifiedSnapshot.ts</text>
+  <text x="1236" y="848" class="tiny">Known-good fallback snapshot.</text>
+  <text x="1236" y="884" class="smallfile">src/lib/parkFacts.ts</text>
+  <text x="1236" y="907" class="tiny">Human route notes and park facts.</text>
+  <text x="1236" y="943" class="smallfile">src/lib/parkImages.ts</text>
+  <text x="1236" y="966" class="tiny">Image metadata for the UI.</text>
+  <text x="1236" y="1002" class="smallfile">src/lib/parkReservations.ts</text>
+  <text x="1236" y="1025" class="tiny">Campground and RIDB mapping helpers.</text>
+  <text x="1236" y="1061" class="tiny">These files keep the API readable and the UI small.</text>
+
+  <!-- DB -->
+  <rect x="656" y="720" width="430" height="330" class="box"/>
+  <text x="680" y="758" class="label">DATABASE ACCESS</text>
+  <text x="680" y="796" class="file">src/lib/db.ts</text>
+  <text x="680" y="837" class="text">D1 helper. Reads Cloudflare binding:</text>
+  <text x="680" y="867" class="file">PARKS_DB</text>
+  <text x="680" y="910" class="text">The API does not treat live public APIs as the source</text>
+  <text x="680" y="933" class="text">of truth. It reads normalized rows from D1 first.</text>
+  <rect x="700" y="970" width="344" height="48" class="soft"/>
+  <text x="724" y="1000" class="file">Cloudflare D1 database</text>
+
+  <!-- External APIs -->
+  <rect x="88" y="1010" width="440" height="410" class="box"/>
+  <text x="112" y="1048" class="label">OFFICIAL SOURCE INPUTS</text>
+  <text x="112" y="1086" class="text">NPS API: parks, alerts, roads, webcams</text>
+  <text x="112" y="1122" class="text">NPS visitor stats: historic demand</text>
+  <text x="112" y="1158" class="text">weather.gov: forecast and current conditions</text>
+  <text x="112" y="1194" class="text">RIDB / Recreation.gov: campgrounds, facilities</text>
+  <text x="112" y="1230" class="text">DriveNC: North Carolina traffic</text>
+  <text x="112" y="1266" class="text">AZ 511: Arizona traffic</text>
+  <text x="112" y="1302" class="text">UDOT: Utah traffic, cameras, parking-like feeds</text>
+  <text x="112" y="1338" class="text">Official park pages: parking/status phrases</text>
+  <text x="112" y="1374" class="tiny">External data is messy. Worker/script code normalizes it before the app sees it.</text>
+
+  <!-- Worker -->
+  <rect x="88" y="1530" width="440" height="455" class="box"/>
+  <text x="112" y="1568" class="label">CLOUDFLARE SCHEDULED REFRESH</text>
+  <text x="112" y="1606" class="smallfile">workers/national-parks-refresh/src/index.ts</text>
+  <text x="112" y="1629" class="tiny">Fetches official sources, parses signals, writes D1.</text>
+  <text x="112" y="1672" class="smallfile">workers/national-parks-refresh/wrangler.toml</text>
+  <text x="112" y="1695" class="tiny">Worker binding and deploy config.</text>
+  <text x="112" y="1738" class="smallfile">workers/national-parks-refresh/tsconfig.json</text>
+  <text x="112" y="1761" class="tiny">Worker TypeScript config.</text>
+  <text x="112" y="1804" class="smallfile">workers/national-parks-refresh/package.json</text>
+  <text x="112" y="1827" class="tiny">Worker scripts and dependencies.</text>
+  <text x="112" y="1870" class="smallfile">workers/national-parks-refresh/package-lock.json</text>
+  <text x="112" y="1893" class="tiny">Locked Worker dependency versions.</text>
+  <text x="112" y="1944" class="text">Refresh path: official APIs/pages to parsed observations</text>
+  <text x="112" y="1967" class="text">to D1 rows to the app API.</text>
+
+  <!-- Migrations -->
+  <rect x="656" y="1170" width="430" height="640" class="box"/>
+  <text x="680" y="1208" class="label">D1 SCHEMA AND SEEDS</text>
+  <text x="680" y="1246" class="smallfile">migrations-national-parks/001_schema.sql</text>
+  <text x="680" y="1272" class="smallfile">002_seed_prototype_parks.sql</text>
+  <text x="680" y="1298" class="smallfile">003_traffic_sources.sql</text>
+  <text x="680" y="1324" class="smallfile">004_drive_nc_sources.sql</text>
+  <text x="680" y="1350" class="smallfile">005_all_park_conditions_sources.sql</text>
+  <text x="680" y="1376" class="smallfile">006_new_england_compass_sources.sql</text>
+  <text x="680" y="1402" class="smallfile">007_parking_lots.sql</text>
+  <text x="680" y="1428" class="smallfile">008_parking_observations.sql</text>
+  <text x="680" y="1454" class="smallfile">009_az511_sources.sql</text>
+  <text x="680" y="1480" class="smallfile">010_az511_arizona_sources.sql</text>
+  <text x="680" y="1506" class="smallfile">011_udot_utah_sources.sql</text>
+  <line x1="680" y1="1540" x2="1062" y2="1540" class="thin"/>
+  <text x="680" y="1576" class="text">Defines tables for parks, conditions, traffic sources,</text>
+  <text x="680" y="1599" class="text">parking lots, parking observations, weather, camping,</text>
+  <text x="680" y="1622" class="text">webcams, source freshness, and parsed signals.</text>
+  <text x="680" y="1670" class="text">Migration files connect Worker writes and API reads to</text>
+  <text x="680" y="1693" class="text">the same stable database shape.</text>
+  <rect x="700" y="1732" width="344" height="48" class="soft"/>
+  <text x="724" y="1762" class="file">PARKS_DB tables</text>
+
+  <!-- Scripts -->
+  <rect x="1212" y="1235" width="440" height="610" class="box"/>
+  <text x="1236" y="1273" class="label">LOCAL INGEST AND BUILD SCRIPTS</text>
+  <text x="1236" y="1311" class="smallfile">scripts/ingest-national-parks-nps.mjs</text>
+  <text x="1236" y="1337" class="smallfile">ingest-national-parks-weather.mjs</text>
+  <text x="1236" y="1363" class="smallfile">ingest-national-parks-ridb.mjs</text>
+  <text x="1236" y="1389" class="smallfile">ingest-national-parks-visitation.mjs</text>
+  <text x="1236" y="1415" class="smallfile">ridb-park-deep-dive.mjs</text>
+  <text x="1236" y="1441" class="smallfile">national-parks-source-audit.mjs</text>
+  <text x="1236" y="1467" class="smallfile">build-seeded-national-parks-module.mjs</text>
+  <text x="1236" y="1493" class="smallfile">build-national-parks-verified-snapshot.mjs</text>
+  <text x="1236" y="1519" class="smallfile">analyze-national-parks-predictor-coverage.mjs</text>
+  <line x1="1236" y1="1554" x2="1628" y2="1554" class="thin"/>
+  <text x="1236" y="1590" class="text">These are the research and data-prep tools.</text>
+  <text x="1236" y="1613" class="text">They ingest official APIs, audit source coverage, and</text>
+  <text x="1236" y="1636" class="text">generate static modules used by the API fallback path.</text>
+  <text x="1236" y="1684" class="text">Important generated outputs:</text>
+  <text x="1236" y="1716" class="smallfile">src/lib/seededNationalParks.ts</text>
+  <text x="1236" y="1742" class="smallfile">src/data/nationalParksVerifiedSnapshot.ts</text>
+  <text x="1236" y="1768" class="smallfile">docs/national-parks-crowd-predictor-coverage.md</text>
+  <text x="1236" y="1816" class="tiny">Scripts are not the live app. They make the app easier to verify and explain.</text>
+
+  <!-- Docs and config -->
+  <rect x="88" y="2090" width="690" height="285" class="box"/>
+  <text x="112" y="2128" class="label">DOCUMENTATION</text>
+  <text x="112" y="2166" class="smallfile">README.md</text>
+  <text x="112" y="2192" class="smallfile">docs/project-map.md</text>
+  <text x="112" y="2218" class="smallfile">docs/national-parks-build-log.md</text>
+  <text x="112" y="2244" class="smallfile">docs/national-parks-crowd-predictor-coverage.md</text>
+  <text x="112" y="2270" class="smallfile">docs/architecture-file-map.md</text>
+  <text x="112" y="2296" class="smallfile">docs/architecture-diagram.svg</text>
+  <text x="112" y="2322" class="smallfile">docs/architecture-diagram.png</text>
+  <text x="112" y="2352" class="text">Reader layer: what exists, what is live, what is fallback, and what is still limited.</text>
+
+  <rect x="890" y="2090" width="762" height="285" class="box"/>
+  <text x="914" y="2128" class="label">PROJECT CONFIGURATION</text>
+  <text x="914" y="2166" class="smallfile">package.json  |  package-lock.json</text>
+  <text x="914" y="2192" class="smallfile">next.config.mjs  |  tsconfig.json  |  next-env.d.ts</text>
+  <text x="914" y="2218" class="smallfile">tailwind.config.ts  |  postcss.config.js</text>
+  <text x="914" y="2244" class="smallfile">wrangler.toml  |  .env.example  |  .gitignore</text>
+  <text x="914" y="2290" class="text">Build, type-check, style processing, Cloudflare bindings, local setup, and Git hygiene.</text>
+
+  <!-- Arrows runtime -->
+  <path d="M 308 500 L 308 580" class="arrow"/>
+  <text x="330" y="548" class="label">RENDERS</text>
+  <path d="M 528 745 C 585 745, 600 470, 646 470" class="arrow"/>
+  <text x="546" y="646" class="label">FETCHES JSON</text>
+  <path d="M 1086 430 L 1202 430" class="arrow"/>
+  <text x="1114" y="410" class="label">SCORES</text>
+  <path d="M 1086 545 C 1145 610, 1145 770, 1202 826" class="arrow"/>
+  <text x="1103" y="684" class="label">USES HELPERS</text>
+  <path d="M 871 625 L 871 710" class="arrow"/>
+  <text x="890" y="681" class="label">READS</text>
+  <path d="M 1086 884 L 1202 884" class="dash"/>
+  <text x="1104" y="865" class="label">FALLBACK DATA</text>
+
+  <!-- Worker/data arrows -->
+  <path d="M 308 1420 L 308 1520" class="arrow"/>
+  <text x="329" y="1480" class="label">REFRESH JOB</text>
+  <path d="M 528 1762 C 580 1762, 592 985, 646 985" class="dash"/>
+  <rect x="536" y="1360" width="166" height="24" class="bg"/>
+  <text x="548" y="1378" class="label">WRITES D1 ROWS</text>
+  <path d="M 871 1170 L 871 1060" class="dash"/>
+  <text x="894" y="1126" class="label">CREATES TABLES</text>
+  <path d="M 1086 1498 L 1202 1498" class="dash"/>
+  <rect x="1102" y="1458" width="92" height="24" class="bg"/>
+  <text x="1114" y="1476" class="label">BUILDS</text>
+  <path d="M 1212 1660 C 1148 1660, 1148 1008, 1096 1008" class="dash"/>
+  <rect x="1094" y="1321" width="144" height="24" class="bg"/>
+  <text x="1106" y="1339" class="label">STATIC OUTPUTS</text>
+  <path d="M 528 1216 C 590 1216, 592 1488, 646 1488" class="dash"/>
+  <rect x="548" y="1298" width="122" height="24" class="bg"/>
+  <text x="560" y="1316" class="label">SOURCE FEEDS</text>
+  <path d="M 430 2090 C 520 1990, 607 1830, 646 1710" class="dot"/>
+  <text x="483" y="1956" class="label">EXPLAINS</text>
+  <path d="M 1271 2090 C 1212 1978, 1160 1848, 1086 1738" class="dot"/>
+  <text x="1182" y="1944" class="label">CONFIGURES</text>
+
+  <!-- Legend -->
+  <rect x="88" y="2388" width="1564" height="42" fill="none" stroke="#111" stroke-width="1.4"/>
+  <path d="M 120 2409 L 210 2409" class="arrow"/>
+  <text x="230" y="2415" class="tiny">runtime call/read</text>
+  <path d="M 390 2409 L 480 2409" class="dash"/>
+  <text x="500" y="2415" class="tiny">scheduled refresh, generated output, or database write</text>
+  <path d="M 870 2409 L 960 2409" class="dot"/>
+  <text x="980" y="2415" class="tiny">documentation/config relationship</text>
+  <text x="1290" y="2415" class="tiny">Generated as SVG so filenames and arrows stay exact.</text>
+</svg>

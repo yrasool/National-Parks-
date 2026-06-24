@@ -31,6 +31,10 @@ The app is built around one rule:
 
 > The website should read fast. Slow public APIs should refresh in the background.
 
+Architecture diagram:
+
+![Architecture diagram](docs/architecture-diagram.svg)
+
 Flow:
 
 ```txt
