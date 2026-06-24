@@ -1,0 +1,40 @@
+{
+  "name": "national-parks-crowd-predictor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "type-check": "tsc --noEmit",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "npm run cf:build && wrangler deploy",
+    "parks:db:migrate:local": "npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/001_schema.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/002_seed_prototype_parks.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/003_traffic_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/004_drive_nc_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/005_all_park_conditions_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/006_new_england_compass_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/007_parking_lots.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/008_parking_observations.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/009_az511_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/010_az511_arizona_sources.sql && npx wrangler d1 execute national-parks-trip-db --local --file ./migrations-national-parks/011_udot_utah_sources.sql",
+    "parks:db:migrate": "npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/001_schema.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/002_seed_prototype_parks.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/003_traffic_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/004_drive_nc_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/005_all_park_conditions_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/006_new_england_compass_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/007_parking_lots.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/008_parking_observations.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/009_az511_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/010_az511_arizona_sources.sql && npx wrangler d1 execute national-parks-trip-db --remote --file ./migrations-national-parks/011_udot_utah_sources.sql",
+    "parks:weather:ingest": "node scripts/ingest-national-parks-weather.mjs --remote",
+    "parks:nps:ingest": "node scripts/ingest-national-parks-nps.mjs --remote",
+    "parks:visitation:ingest": "node scripts/ingest-national-parks-visitation.mjs --remote",
+    "parks:coverage": "node scripts/analyze-national-parks-predictor-coverage.mjs",
+    "worker:type-check": "npm --prefix workers/national-parks-refresh run type-check",
+    "worker:deploy": "npm --prefix workers/national-parks-refresh run deploy"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.17.3",
+    "next": "^15.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.184.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

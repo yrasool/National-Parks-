@@ -1,0 +1,20 @@
+name = "national-parks-crowd-predictor"
+main = ".open-next/worker.js"
+compatibility_date = "2026-05-14"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[vars]
+NWS_USER_AGENT = "national-parks-crowd-predictor (your-email@example.com)"
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "PARKS_DB"
+database_name = "national-parks-trip-db"
+database_id = "replace-with-your-d1-database-id"
+remote = true

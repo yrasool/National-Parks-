@@ -1,0 +1,32 @@
+name = "national-parks-refresh"
+main = "src/index.ts"
+compatibility_date = "2026-05-26"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[vars]
+NWS_USER_AGENT = "national-parks-crowd-predictor (your-email@example.com)"
+WEATHER_REFRESH_LIMIT = "24"
+NPS_REFRESH_LIMIT = "5"
+TRAFFIC_REFRESH_LIMIT = "12"
+PARKING_REFRESH_LIMIT = "5"
+
+[[d1_databases]]
+binding = "PARKS_DB"
+database_name = "national-parks-trip-db"
+database_id = "replace-with-your-d1-database-id"
+remote = true
+
+[triggers]
+crons = [
+  "17 * * * *"
+]
+
+# Secrets:
+#   wrangler secret put NPS_API_KEY
+#   wrangler secret put RIDB_API_KEY
+#   wrangler secret put AZ511_API_KEY
+#   wrangler secret put UDOT_API_KEY
+#   wrangler secret put PARKS_REFRESH_SECRET
